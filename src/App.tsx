@@ -6,7 +6,6 @@ import {
 } from 'lucide-react';
 
 /** * SISTEMA DE INVENTARIO ALAMEX
- * Versión consolidada y limpia para App.jsx
  */
 
 const CATEGORIES = [
@@ -19,8 +18,8 @@ const CATEGORIES = [
   { id: 'consumibles', label: 'Consumibles', icon: Droplet, color: 'text-cyan-500' },
 ];
 
-const StatusBadge = ({ status }) => {
-  const styles = {
+const StatusBadge = ({ status }: any) => {
+  const styles: any = {
     'Operativo': 'bg-green-100 text-green-700',
     'Mantenimiento': 'bg-amber-100 text-amber-700',
     'Baja': 'bg-red-100 text-red-700',
@@ -33,7 +32,7 @@ const StatusBadge = ({ status }) => {
   );
 };
 
-const NavBtn = ({ icon, label, active, onClick }) => (
+const NavBtn = ({ icon, label, active, onClick }: any) => (
   <button 
     onClick={onClick}
     className={`w-full flex items-center gap-4 px-4 py-3 rounded-2xl transition-all ${
@@ -46,10 +45,10 @@ const NavBtn = ({ icon, label, active, onClick }) => (
   </button>
 );
 
-const DashboardView = ({ inventory, tasks }) => {
+const DashboardView = ({ inventory, tasks }: any) => {
   const stats = [
     { label: 'Total Activos', value: inventory.length, icon: Monitor, color: 'bg-blue-500' },
-    { label: 'Alertas Hoy', value: tasks.filter(t => t.priority === 'Alta').length, icon: AlertTriangle, color: 'bg-amber-500' },
+    { label: 'Alertas Hoy', value: tasks.filter((t: any) => t.priority === 'Alta').length, icon: AlertTriangle, color: 'bg-amber-500' },
     { label: 'Tareas Listas', value: 24, icon: CheckCircle2, color: 'bg-green-500' },
   ];
 
@@ -74,7 +73,7 @@ const DashboardView = ({ inventory, tasks }) => {
           <Clock size={20} className="text-blue-500" /> Agenda de Mantenimientos
         </h3>
         <div className="divide-y divide-slate-50">
-          {tasks.map(task => (
+          {tasks.map((task: any) => (
             <div key={task.id} className="py-4 flex items-center justify-between group">
               <div className="flex items-center gap-4">
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${task.priority === 'Alta' ? 'bg-red-50 text-red-500' : 'bg-slate-50 text-slate-400'}`}>
@@ -96,11 +95,11 @@ const DashboardView = ({ inventory, tasks }) => {
   );
 };
 
-const InventoryView = ({ inventory, onAdd }) => {
+const InventoryView = ({ inventory, onAdd }: any) => {
   const [search, setSearch] = useState('');
 
   const filtered = useMemo(() => 
-    inventory.filter(item => 
+    inventory.filter((item: any) => 
       item.name.toLowerCase().includes(search.toLowerCase()) || 
       item.serial.toLowerCase().includes(search.toLowerCase())
     ), [inventory, search]);
@@ -127,7 +126,7 @@ const InventoryView = ({ inventory, onAdd }) => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.map(item => {
+        {filtered.map((item: any) => {
           const category = CATEGORIES.find(c => c.id === item.category);
           const Icon = category?.icon || Monitor;
           return (
